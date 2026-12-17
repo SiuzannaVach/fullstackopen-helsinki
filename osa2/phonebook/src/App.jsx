@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import personService from "./services/persons";
+import Notification from "./components/Notification";
 
 const Filter = ({ filter, handleFilterChange }) => (
   <div>
@@ -46,6 +47,7 @@ const Persons = ({ personsToShow, deletePerson }) => (
 );
 
 const App = () => {
+  const [notification, setNotification] = useState(null);
   const [persons, setPersons] = useState([]);
   const [newName, setNewName] = useState("");
   const [newNumber, setNewNumber] = useState("");
@@ -82,6 +84,10 @@ const App = () => {
             );
             setNewName("");
             setNewNumber("");
+            setNotification(`Updated number for ${returnedPerson.name}`);
+            setTimeout(() => {
+              setNotification(null);
+            }, 5000);
           });
       }
       return;
@@ -96,6 +102,10 @@ const App = () => {
       setPersons(persons.concat(returnedPerson));
       setNewName("");
       setNewNumber("");
+      setNotification(`Added ${returnedPerson.name}`);
+      setTimeout(() => {
+        setNotification(null);
+      }, 5000);
     });
   };
 
@@ -126,6 +136,7 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
+      <Notification message={notification} />
       <Filter filter={filter} handleFilterChange={handleFilterChange} />
 
       <h3>Add a new</h3>
