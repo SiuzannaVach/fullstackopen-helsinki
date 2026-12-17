@@ -48,6 +48,7 @@ const Persons = ({ personsToShow, deletePerson }) => (
 
 const App = () => {
   const [notification, setNotification] = useState(null);
+  const [notificationType, setNotificationType] = useState("success");
   const [persons, setPersons] = useState([]);
   const [newName, setNewName] = useState("");
   const [newNumber, setNewNumber] = useState("");
@@ -58,6 +59,14 @@ const App = () => {
       setPersons(initialPersons);
     });
   }, []);
+
+  const showNotification = (message, type = "success") => {
+    setNotification(message);
+    setNotificationType(type);
+    setTimeout(() => {
+      setNotification(null);
+    }, 5000);
+  };
 
   const addPerson = (event) => {
     event.preventDefault();
@@ -84,10 +93,16 @@ const App = () => {
             );
             setNewName("");
             setNewNumber("");
-            setNotification(`Updated number for ${returnedPerson.name}`);
-            setTimeout(() => {
-              setNotification(null);
-            }, 5000);
+            showNotification(`Updated number for ${returnedPerson.name}`);
+          })
+          .catch(() => {
+            showNotification(
+              `Information of ${existingPerson.name} has already been removed from server`,
+              "error",
+            );
+            setPersons(
+              persons.filter((person) => person.id !== existingPerson.id),
+            );
           });
       }
       return;
@@ -98,16 +113,13 @@ const App = () => {
       number: newNumber,
     };
 
-    personService.create(personObject).then((returnedPerson) => {
-      setPersons(persons.concat(returnedPerson));
-      setNewName("");
-      setNewNumber("");
-      setNotification(`Added ${returnedPerson.name}`);
-      setTimeout(() => {
-        setNotification(null);
-      }, 5000);
-    });
-  };
+  personService.create(personObject).then((returnedPerson) => {
+    setPersons(persons.concat(returnedPerson));
+    setNewName("");
+    setNewNumber("");
+    showNotification(`Added ${returnedPerson.name}`);
+  });
+ };
 
   const deletePerson = (id, name) => {
     if (window.confirm(`Delete ${name} ?`)) {
@@ -136,7 +148,7 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
-      <Notification message={notification} />
+      <Notification message={notification} type={notificationType} />
       <Filter filter={filter} handleFilterChange={handleFilterChange} />
 
       <h3>Add a new</h3>
