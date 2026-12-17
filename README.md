@@ -8,7 +8,7 @@ The goal of this course is to deep-dive into modern JavaScript-based web develop
 
 - [X] **Part 0:** Fundamentals of Web apps (HTTP, AJAX, Single Page Apps)
 - [X] **Part 1:** Introduction to React
-- [ ] **Part 2:** Communicating with server (REST APIs, Axios)
+- [X] **Part 2:** Communicating with server (REST APIs, Axios)
 - [ ] **Part 3:** Programming a server with NodeJS and Express
 - [ ] **Part 4:** Testing Express servers, user administration
 - [ ] **Part 5:** Testing React apps (Jest, Cypress)
