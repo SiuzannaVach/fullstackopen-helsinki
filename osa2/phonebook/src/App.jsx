@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
 import personService from "./services/persons";
 
 const Filter = ({ filter, handleFilterChange }) => (
@@ -28,16 +27,20 @@ const PersonForm = ({
   </form>
 );
 
-const Person = ({ person }) => (
+const Person = ({ person, deletePerson }) => (
   <div>
-    {person.name} {person.number}
+    {person.name} {person.number} <button onClick={deletePerson}>delete</button>
   </div>
 );
 
-const Persons = ({ personsToShow }) => (
+const Persons = ({ personsToShow, deletePerson }) => (
   <div>
     {personsToShow.map((person) => (
-      <Person key={person.id} person={person} />
+      <Person
+        key={person.id}
+        person={person}
+        deletePerson={() => deletePerson(person.id, person.name)}
+      />
     ))}
   </div>
 );
@@ -74,6 +77,14 @@ const App = () => {
     });
   };
 
+  const deletePerson = (id, name) => {
+    if (window.confirm(`Delete ${name} ?`)) {
+      personService.remove(id).then(() => {
+        setPersons(persons.filter((person) => person.id !== id));
+      });
+    }
+  };
+
   const handleNameChange = (event) => {
     setNewName(event.target.value);
   };
@@ -105,7 +116,7 @@ const App = () => {
       />
 
       <h3>Numbers</h3>
-      <Persons personsToShow={personsToShow} />
+      <Persons personsToShow={personsToShow} deletePerson={deletePerson} />
     </div>
   );
 };
